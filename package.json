@@ -1,0 +1,88 @@
+{
+  "name": "balcao-facil-pdv",
+  "productName": "BalcãoFácil PDV",
+  "version": "1.1.0",
+  "description": "Sistema PDV Desktop e Rede Local focado em baixa rápida de bebidas e operação amigável",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm.cmd run dev:server\" \"npm.cmd run dev:web\" \"npm.cmd run dev:electron\"",
+    "dev:web": "vite --host",
+    "dev:server": "tsx watch server/standalone.ts",
+    "dev:electron": "wait-on http://127.0.0.1:5173 http://127.0.0.1:3456/api/health && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "build:web": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm.cmd run build:web && npm.cmd run build:electron",
+    "start:server": "tsx server/standalone.ts",
+    "start:desktop": "npm.cmd run build && electron .",
+    "dist:win": "npm.cmd run build && electron-builder --win",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "build": {
+    "appId": "com.balcaofacil.pdv",
+    "productName": "BalcaoFacil PDV",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/cors": "^2.8.18",
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.5",
+    "@types/react-dom": "^19.1.5",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.3.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.4",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  },
+  "allowScripts": {
+    "electron@36.9.5": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+
+# Local runtime data, databases, backups & logs
+data/
+logs/
+backups/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
